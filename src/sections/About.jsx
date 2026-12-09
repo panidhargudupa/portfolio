@@ -7,7 +7,11 @@ function ExperienceCard({ j, i }) {
   return (
     <Reveal delay={i * 0.08} className={`exp-card ${j.current ? 'is-current' : ''}`}>
       <div className="exp-side">
-        <span className="exp-mono" aria-hidden="true">{j.company.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+        {j.logo ? (
+          <span className="exp-logo"><img src={import.meta.env.BASE_URL + j.logo} alt={`${j.company} logo`} width="104" height="104" loading="lazy" /></span>
+        ) : (
+          <span className="exp-mono" aria-hidden="true">{j.company.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+        )}
         <span className="exp-when">{j.when}</span>
         {j.current && <span className="now-pill"><i /> Currently here</span>}
       </div>

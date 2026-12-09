@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
 import FloatingChat from './components/FloatingChat'
+import MusicPlayer from './components/MusicPlayer'
 import Hero from './sections/Hero'
 import Showreel from './sections/Showreel'
 import EditCode from './sections/EditCode'
@@ -42,6 +43,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingChat />
+      <MusicPlayer />
     </>
   )
 }

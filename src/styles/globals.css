@@ -297,8 +297,12 @@ body::after {
 .exp-card:hover { transform: translateY(-4px); border-color: rgba(255, 242, 26, 0.45); }
 .exp-card.is-current { border-color: rgba(255, 242, 26, 0.5); background: linear-gradient(135deg, rgba(255, 242, 26, 0.08), transparent 45%), var(--card); }
 .exp-side { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.exp-logo { width: 64px; height: 64px; border-radius: 16px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+.exp-logo img { width: 100%; height: 100%; object-fit: contain; }
 .exp-mono { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.2rem; background: var(--lemon); color: var(--charcoal); }
-.exp-card:not(.is-current) .exp-mono { background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); }
+.exp-card:not(.is-current) .exp-logo { width: 64px; height: 64px; border-radius: 16px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+.exp-logo img { width: 100%; height: 100%; object-fit: contain; }
+.exp-mono { background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); }
 .exp-when { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
 .now-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600; color: var(--lemon-ink); }
 .now-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--lemon); box-shadow: 0 0 0 0 rgba(255, 242, 26, 0.6); animation: pulse 2s infinite; }
@@ -347,6 +351,44 @@ body::after {
 .float-chat::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: ping 2.4s var(--ease) infinite; }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.6); opacity: 0; } }
 
+/* ---------- Music player ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.music { position: fixed; left: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.music-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
+  display: grid; place-items: center; background: var(--card); color: var(--ink); backdrop-filter: blur(14px); box-shadow: var(--shadow);
+  transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+.music-btn:hover { transform: scale(1.06); border-color: var(--lavender); }
+.music-btn.is-playing { border-color: var(--lemon); }
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.eq i { width: 3px; height: 30%; border-radius: 2px; background: var(--lemon); }
+.eq i:nth-child(even) { background: var(--lavender); }
+.music-btn.is-playing .eq i { animation: eq 0.9s ease-in-out infinite alternate; }
+.music-btn.is-playing .eq i:nth-child(2) { animation-delay: -0.3s; }
+.music-btn.is-playing .eq i:nth-child(3) { animation-delay: -0.6s; }
+.music-btn.is-playing .eq i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes eq { from { height: 20%; } to { height: 100%; } }
+.music-panel {
+  width: 250px; padding: 16px; border-radius: 20px; background: var(--card); border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.4); box-shadow: var(--shadow); transform-origin: bottom left;
+}
+.music-meta { display: flex; align-items: center; gap: 12px; }
+.music-meta div { display: grid; min-width: 0; }
+.music-meta strong { font-family: var(--display); font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-meta span { font-size: 0.78rem; color: var(--muted); }
+.music-disc { flex: none; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, var(--lemon) 0 18%, #111 19% 34%, #2a2a2a 35% 37%, #111 38% 60%, #2a2a2a 61% 63%, #111 64%); border: 2px solid var(--lavender); }
+.music-disc.is-spinning { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.music-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 10px; }
+.music-controls button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.music-controls button:hover { color: var(--lavender); }
+.music-controls .music-play { width: 48px; height: 48px; background: var(--lemon); color: var(--charcoal); }
+.music-controls .music-play:hover { color: var(--charcoal); transform: scale(1.05); }
+.music-volume { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.music-volume input { flex: 1; accent-color: var(--lavender); }
+.music-hint { font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); backdrop-filter: blur(10px); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .brand-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -386,6 +428,8 @@ body::after {
   .project-card { padding: 24px; }
   .service:hover { padding-left: 0; }
   .float-chat { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+  .music { left: 14px; bottom: 14px; }
+  .music-btn { width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

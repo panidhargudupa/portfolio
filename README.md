@@ -26,6 +26,7 @@ All content lives in `src/data/`, so you rarely need to touch components:
 | `projects.js` | Dev projects and GitHub links |
 | `tools.js` | Toolkit logo tiles (creative tools + code) |
 | `experience.js` | Work experience and education (shown separately) |
+| `music.js` | Background music tracks and volume. Built-in ambient tracks work with no files; add your own MP3s in `public/music` |
 | `testimonials.js` | Add quotes and the Testimonials section shows up automatically |
 
 ### Adding real videos
