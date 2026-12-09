@@ -2,7 +2,6 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { lazy, Suspense, useRef } from 'react'
 import { profile, whatsappUrl } from '../data/profile'
 import { scrollTo } from '../hooks/useSmoothScroll'
-import { useTheme } from '../hooks/useTheme'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 
 const HeroScene = lazy(() => import('../three/HeroScene'))
@@ -11,7 +10,6 @@ const lines = ['I cut stories.', 'I design attention.', 'I build the web.']
 
 export default function Hero({ ready, mobile, reduced }) {
   const ref = useRef()
-  const [theme] = useTheme()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
@@ -21,7 +19,7 @@ export default function Hero({ ready, mobile, reduced }) {
   return (
     <section id="top" className="hero" ref={ref}>
       <Suspense fallback={null}>
-        <HeroScene mobile={mobile} reduced={reduced} theme={theme} />
+        <HeroScene mobile={mobile} reduced={reduced} />
       </Suspense>
       <motion.div className="hero-inner" style={{ y, opacity, scale }}>
         <motion.p className="eyebrow" initial={{ opacity: 0, y: 20 }} animate={go(0)}>

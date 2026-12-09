@@ -3,6 +3,7 @@ import Loader from './components/Loader'
 import Nav from './components/Nav'
 import FloatingChat from './components/FloatingChat'
 import MusicPlayer from './components/MusicPlayer'
+import SpaceBackground from './components/SpaceBackground'
 import Hero from './sections/Hero'
 import Showreel from './sections/Showreel'
 import EditCode from './sections/EditCode'
@@ -26,6 +27,7 @@ export default function App() {
 
   return (
     <>
+      <SpaceBackground reduced={reduced} />
       {!reduced && !ready && <Loader onDone={() => setReady(true)} />}
       <Nav />
       <main>

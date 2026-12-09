@@ -44,8 +44,8 @@ export default function Work() {
   )
 
   const more = (
-    <a className="btn btn--big" href={profile.socials.instagramEdits.url} target="_blank" rel="noreferrer">
-      Look for more <span aria-hidden="true">↗</span>
+    <a className="btn btn--big" href={`${import.meta.env.BASE_URL}work.html`}>
+      Look for more <span aria-hidden="true">→</span>
     </a>
   )
 

@@ -37,6 +37,11 @@ All content lives in `src/data/`, so you rarely need to touch components:
 
 Videos autoplay muted when on screen and pause when off screen.
 
+## Pages
+
+- `index.html` – the portfolio
+- `work.html` – full work gallery (shows "Coming soon" for now, `src/pages/ComingSoon.jsx`). `vercel.json` serves it at `/work`.
+
 ## Structure
 
 ```

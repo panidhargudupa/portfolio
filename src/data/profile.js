@@ -13,7 +13,7 @@ export const profile = {
   resumeUrl: '',
   photo: `${import.meta.env.BASE_URL}images/paniii.jpg`,
   socials: {
-    instagramEdits: { label: '@p_editsss', url: 'https://www.instagram.com/p_editsss/' },
+    instagramEdits: { label: '@p_editssss', url: 'https://www.instagram.com/p_editssss/' },
     instagram: { label: '@panidhargudupa', url: 'https://www.instagram.com/panidhargudupa/' },
     linkedin: { label: 'in/panidhargudupa', url: 'https://www.linkedin.com/in/panidhargudupa/' },
     github: { label: 'panidhargudupa', url: 'https://github.com/panidhargudupa' },

@@ -120,6 +120,89 @@ export function FilmStrip() {
   )
 }
 
+// Coding props: a floating code-editor window and a "</>" symbol.
+export function CodeWindow() {
+  const lines = [
+    [0, 0.9, LAV], [0.2, 0.6, LEMON], [0.2, 1.1, '#d9d9d2'], [0.4, 0.7, LAV],
+    [0.4, 0.5, LEMON], [0.2, 0.9, '#d9d9d2'], [0, 0.4, LAV],
+  ]
+  return (
+    <group>
+      <mesh>
+        <boxGeometry args={[2.1, 1.5, 0.08]} />
+        <meshStandardMaterial color="#141418" roughness={0.4} metalness={0.2} />
+      </mesh>
+      <mesh position={[0, 0.66, 0.045]}>
+        <boxGeometry args={[2.1, 0.18, 0.01]} />
+        <meshStandardMaterial color="#26262c" />
+      </mesh>
+      {['#ff5f57', LEMON, LAV].map((c, i) => (
+        <mesh key={c} position={[-0.92 + i * 0.13, 0.66, 0.055]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.035, 0.035, 0.01, 16]} />
+          <meshBasicMaterial color={c} />
+        </mesh>
+      ))}
+      {lines.map(([indent, len, c], i) => (
+        <mesh key={i} position={[-0.85 + indent + len / 2, 0.42 - i * 0.16, 0.05]}>
+          <boxGeometry args={[len, 0.07, 0.01]} />
+          <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.35} />
+        </mesh>
+      ))}
+      {/* blinking cursor */}
+      <Cursor />
+    </group>
+  )
+}
+
+function Cursor() {
+  const ref = useRef()
+  useFrame((state) => { if (ref.current) ref.current.visible = Math.sin(state.clock.elapsedTime * 6) > 0 })
+  return (
+    <mesh ref={ref} position={[-0.38, -0.54, 0.05]}>
+      <boxGeometry args={[0.04, 0.12, 0.01]} />
+      <meshBasicMaterial color={LEMON} />
+    </mesh>
+  )
+}
+
+export function CodeTag() {
+  const bar = (x, y, rz, c) => (
+    <mesh position={[x, y, 0]} rotation={[0, 0, rz]}>
+      <boxGeometry args={[0.12, 0.62, 0.12]} />
+      <meshStandardMaterial color={c} metalness={0.3} roughness={0.25} />
+    </mesh>
+  )
+  return (
+    <group>
+      {bar(-0.62, 0.2, -0.85, LAV)}
+      {bar(-0.62, -0.2, 0.85, LAV)}
+      {bar(0, 0, -0.35, LEMON)}
+      {bar(0.62, 0.2, 0.85, LAV)}
+      {bar(0.62, -0.2, -0.85, LAV)}
+    </group>
+  )
+}
+
+export function Braces() {
+  // a simple "{ }" from torus arcs
+  return (
+    <group>
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 0.35, 0, 0]} scale={[s, 1, 1]}>
+          <mesh position={[0, 0.25, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[0.25, 0.05, 10, 24, Math.PI]} />
+            <meshStandardMaterial color={LEMON} />
+          </mesh>
+          <mesh position={[0, -0.25, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[0.25, 0.05, 10, 24, Math.PI]} />
+            <meshStandardMaterial color={LEMON} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
 // Wraps a prop so it bobs, spins slowly and leans towards the pointer.
 export function Floating({ children, position, rotation = [0, 0, 0], scale = 1, speed = 1, spin = 0.2 }) {
   const ref = useRef()

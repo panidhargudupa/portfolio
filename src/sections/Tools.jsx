@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import SectionHeading from '../components/SectionHeading'
 import { creativeTools, devTools } from '../data/tools'
-import { DaVinciLogo, EditsLogo } from '../components/AppLogos'
 
 const pop = {
   hidden: { opacity: 0, scale: 0.4, rotateY: 90, y: 40 },
@@ -13,8 +12,7 @@ function CreativeTile({ t, i }) {
     <motion.li className="tool-tile" custom={i} variants={pop} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-10%' }}
       whileHover={{ y: -10, rotate: i % 2 ? 3 : -3, scale: 1.05 }}>
       <div className={`tool-icon ${t.logo ? 'is-logo' : ''}`} style={{ background: t.bg, color: t.fg, animationDelay: `${i * -0.7}s` }}>
-        {t.logo === 'davinci' && <DaVinciLogo />}
-        {t.logo === 'edits' && <EditsLogo />}
+        {t.logo && <img src={import.meta.env.BASE_URL + t.logo} alt="" width="92" height="92" loading="lazy" />}
         {t.badge && <span className="tool-badge">{t.badge}</span>}
         {t.capcut && (
           <svg viewBox="0 0 48 48" width="50" height="50" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round">
