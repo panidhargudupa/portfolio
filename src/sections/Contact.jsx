@@ -1,5 +1,6 @@
 import Reveal from '../components/Reveal'
-import { profile } from '../data/profile'
+import WhatsAppIcon from '../components/WhatsAppIcon'
+import { profile, whatsappUrl } from '../data/profile'
 
 export default function Contact() {
   const { socials } = profile
@@ -8,13 +9,13 @@ export default function Contact() {
     <section id="contact" className="contact container">
       <Reveal as="p" className="eyebrow">Contact</Reveal>
       <Reveal as="h2" className="contact-title">
-        Let's make something people <span className="is-lemon">stop scrolling</span> for.
+        Let's make something people <span className="hl-lemon">stop scrolling</span> for.
       </Reveal>
       <Reveal className="contact-actions" delay={0.1}>
-        <a className="btn btn--big" href={`mailto:${profile.email}?subject=${subject}`}>{profile.email}</a>
-        {profile.whatsapp && (
-          <a className="btn btn--ghost btn--big" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a>
-        )}
+        <a className="btn btn--big" href={whatsappUrl} target="_blank" rel="noreferrer">
+          <WhatsAppIcon size={22} /> Let's talk on WhatsApp
+        </a>
+        <a className="btn btn--ghost btn--big" href={`mailto:${profile.email}?subject=${subject}`}>{profile.email}</a>
         {profile.resumeUrl && (
           <a className="btn btn--ghost btn--big" href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé</a>
         )}

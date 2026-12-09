@@ -2,12 +2,13 @@
 export const profile = {
   name: 'Panidhar G Udupa',
   nickname: 'Paniii',
-  roles: ['Video Editor', 'Creative Designer', 'Digital Marketer', 'Developer'],
+  roles: ['Video Editor', 'Creative Designer', 'Digital Marketer', 'AI Automation', 'Developer'],
   location: 'Mysuru, India',
   current: "Digital Solutions Associate @ BK'S Solutions",
   email: 'panidhargudupa1@gmail.com',
-  // Add a number in international format without "+" or spaces (e.g. "919876543210") to show a WhatsApp button.
-  whatsapp: '',
+  // WhatsApp number in international format, no "+" or spaces.
+  whatsapp: '916364062929',
+  whatsappText: "Hi Paniii, I saw your portfolio and I'd like to talk about a project.",
   // Drop a PDF in /public (e.g. /public/resume.pdf) and set this to '/resume.pdf' to show a résumé button.
   resumeUrl: '',
   photo: 'https://avatars.githubusercontent.com/u/98961736?v=4',
@@ -18,3 +19,5 @@ export const profile = {
     github: { label: 'panidhargudupa', url: 'https://github.com/panidhargudupa' },
   },
 }
+
+export const whatsappUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(profile.whatsappText)}`

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { profile } from '../data/profile'
+import { profile, whatsappUrl } from '../data/profile'
 import { scrollTo } from '../hooks/useSmoothScroll'
+import ThemeToggle from './ThemeToggle'
+import Logo from './Logo'
 
 const links = [
-  ['Showreel', '#showreel'],
   ['Work', '#work'],
   ['Services', '#services'],
   ['Projects', '#projects'],
+  ['Tools', '#tools'],
   ['About', '#about'],
 ]
 
@@ -27,18 +29,22 @@ export default function Nav() {
 
   return (
     <nav className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <a href="#top" className="nav-logo" onClick={(e) => go(e, '#top')}>
-        {profile.nickname}<span>.</span>
+      <a href="#top" className="nav-logo" onClick={(e) => go(e, '#top')} aria-label={profile.name}>
+        <Logo />
+        <span>{profile.nickname}</span>
       </a>
       <div className="nav-links">
         {links.map(([label, href]) => (
           <a key={href} href={href} onClick={(e) => go(e, href)}>{label}</a>
         ))}
       </div>
-      <a href="#contact" className="btn btn--small nav-cta" onClick={(e) => go(e, '#contact')}>Let's talk</a>
-      <button className="nav-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <span /><span />
-      </button>
+      <div className="nav-right">
+        <ThemeToggle />
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn--small nav-cta">Let's talk</a>
+        <button className="nav-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <span /><span />
+        </button>
+      </div>
     </nav>
   )
 }

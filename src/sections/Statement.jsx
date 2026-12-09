@@ -2,8 +2,8 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 
 const text =
-  "Hi, I'm Paniii. I turn raw footage into scroll-stopping stories, design visuals that sell, and build the websites that hold it all together."
-const highlight = new Set(['scroll-stopping', 'stories,', 'visuals', 'websites'])
+  "Hi, I'm Paniii. I turn raw footage into scroll-stopping stories, design visuals that sell, build the websites that hold it all together, and automate the rest with AI."
+const highlight = new Set(['scroll-stopping', 'stories,', 'visuals', 'websites', 'AI.'])
 
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.12, 1])

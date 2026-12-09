@@ -37,10 +37,16 @@ export default function Work() {
   }, [mobile])
 
   const heading = (
-    <SectionHeading eyebrow="Creative work" title={<>Brands I've <span className="is-lemon">made move</span>.</>}>
+    <SectionHeading eyebrow="Creative work" title={<>Brands I've <span className="hl-lemon">made move</span>.</>}>
       Reels, promos and campaign creatives for local businesses. Full edits live on{' '}
       <a href={profile.socials.instagramEdits.url} target="_blank" rel="noreferrer">{profile.socials.instagramEdits.label}</a>.
     </SectionHeading>
+  )
+
+  const more = (
+    <a className="btn btn--big" href={profile.socials.instagramEdits.url} target="_blank" rel="noreferrer">
+      Look for more <span aria-hidden="true">↗</span>
+    </a>
   )
 
   if (mobile) {
@@ -50,6 +56,7 @@ export default function Work() {
         <div className="work-swipe">
           {clients.map((c, i) => <ClientCard key={c.id} c={c} i={i} />)}
         </div>
+        <div className="container work-more">{more}</div>
       </section>
     )
   }
@@ -60,6 +67,7 @@ export default function Work() {
         <motion.div className="work-track" ref={track} style={{ x }}>
           <div className="work-intro">{heading}</div>
           {clients.map((c, i) => <ClientCard key={c.id} c={c} i={i} />)}
+          <div className="work-end">{more}</div>
         </motion.div>
       </div>
     </section>

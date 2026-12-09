@@ -16,7 +16,7 @@ export default function Showreel() {
     <section id="showreel" className="showreel" ref={ref}>
       <div className="showreel-sticky">
         <motion.h2 className="showreel-title" style={{ y: titleY, opacity: titleOpacity }}>
-          Show<span className="is-lemon">reel</span>
+          Show<span className="hl-lemon">reel</span>
         </motion.h2>
         <motion.div className="showreel-frame" style={{ scale, borderRadius: radius }}>
           <VideoSlot src={showreel.video} poster={showreel.poster} label={`${showreel.title} · coming soon`} link={showreel.link} />

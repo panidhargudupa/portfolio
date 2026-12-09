@@ -2,7 +2,6 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { simplexNoise } from './noise.glsl.js'
-import { scrollState } from '../hooks/scrollState'
 
 const vertexShader = /* glsl */ `
 uniform float uTime;
@@ -47,7 +46,6 @@ uniform vec3 uLemon;
 uniform vec3 uLavender;
 uniform vec3 uCharcoal;
 uniform float uMix;
-uniform float uDim;
 varying vec3 vNormal;
 varying vec3 vView;
 varying float vNoise;
@@ -62,12 +60,11 @@ void main(){
   float spec = pow(max(dot(reflect(-light, vNormal), vView), 0.0), 24.0);
   col += spec * 0.55;
   col += fres * mix(uLemon, uLavender, uMix) * 0.35;
-  col = mix(uCharcoal, col, uDim);
   gl_FragColor = vec4(col, 1.0);
 }
 `
 
-export default function FluidBlob({ detail = 96, reduced = false, mobile = false }) {
+export default function FluidBlob({ detail = 96, reduced = false, position = [0, 0, 0], scale = 1 }) {
   const mesh = useRef()
   const uniforms = useMemo(
     () => ({
@@ -75,7 +72,6 @@ export default function FluidBlob({ detail = 96, reduced = false, mobile = false
       uAmp: { value: 0.32 },
       uFreq: { value: 1.4 },
       uMix: { value: 0.3 },
-      uDim: { value: 1 },
       uLemon: { value: new THREE.Color('#FFF21A') },
       uLavender: { value: new THREE.Color('#A66BFF') },
       uCharcoal: { value: new THREE.Color('#171717') },
@@ -84,31 +80,18 @@ export default function FluidBlob({ detail = 96, reduced = false, mobile = false
   )
 
   useFrame((state, delta) => {
-    const p = scrollState.progress
-    const v = Math.min(Math.abs(scrollState.velocity) * 0.01, 0.35)
     const u = uniforms
-    if (!reduced) u.uTime.value += delta * (1 + v * 6)
-    u.uAmp.value = THREE.MathUtils.lerp(u.uAmp.value, 0.28 + v + Math.sin(p * Math.PI) * 0.12, 0.06)
-    u.uMix.value = THREE.MathUtils.lerp(u.uMix.value, p, 0.05)
-    // Full strength in the hero, softer behind content so text stays readable.
-    const dim = p < 0.04 ? 1 : 0.5
-    u.uDim.value = THREE.MathUtils.lerp(u.uDim.value, dim, 0.04)
-
+    if (!reduced) u.uTime.value += delta
+    u.uMix.value = 0.35 + Math.sin(u.uTime.value * 0.3) * 0.25
     const m = mesh.current
     if (!m) return
-    // Glide across the screen as the page scrolls, like a camera move.
-    const tx = p < 0.04 ? 0 : Math.sin(p * Math.PI * 2.0) * (mobile ? 1.1 : 2.2)
-    const ty = -p * 0.6 + Math.cos(p * Math.PI * 3.0) * 0.25
-    const ts = (mobile ? 0.75 : 1.0) * (1.0 - Math.sin(p * Math.PI) * 0.35)
-    m.position.x = THREE.MathUtils.lerp(m.position.x, tx + state.pointer.x * 0.25, 0.05)
-    m.position.y = THREE.MathUtils.lerp(m.position.y, ty + state.pointer.y * 0.2, 0.05)
-    m.scale.setScalar(THREE.MathUtils.lerp(m.scale.x, ts, 0.05))
-    m.rotation.y += delta * 0.12
-    m.rotation.x = THREE.MathUtils.lerp(m.rotation.x, p * Math.PI * 1.5, 0.05)
+    m.position.x = THREE.MathUtils.lerp(m.position.x, position[0] + state.pointer.x * 0.2, 0.05)
+    m.position.y = THREE.MathUtils.lerp(m.position.y, position[1] + state.pointer.y * 0.15 + Math.sin(u.uTime.value * 0.8) * 0.08, 0.05)
+    m.rotation.y += delta * 0.15
   })
 
   return (
-    <mesh ref={mesh}>
+    <mesh ref={mesh} position={position} scale={scale}>
       <icosahedronGeometry args={[1.35, detail]} />
       <shaderMaterial vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} />
     </mesh>

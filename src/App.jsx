@@ -1,10 +1,14 @@
-import { lazy, Suspense } from 'react'
+import { useState } from 'react'
+import Loader from './components/Loader'
 import Nav from './components/Nav'
+import FloatingChat from './components/FloatingChat'
 import Hero from './sections/Hero'
 import Statement from './sections/Statement'
 import Showreel from './sections/Showreel'
+import EditCode from './sections/EditCode'
 import Work from './sections/Work'
 import Services from './sections/Services'
+import Brand from './sections/Brand'
 import Projects from './sections/Projects'
 import Tools from './sections/Tools'
 import About from './sections/About'
@@ -14,27 +18,24 @@ import Footer from './sections/Footer'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useIsMobile, useReducedMotion } from './hooks/useMedia'
 
-// The WebGL scene is code-split so text paints first.
-const Scene = lazy(() => import('./three/Scene'))
-
 export default function App() {
   const reduced = useReducedMotion()
   const mobile = useIsMobile()
+  const [ready, setReady] = useState(reduced)
   useSmoothScroll(!reduced && !mobile)
 
   return (
     <>
-      <Suspense fallback={null}>
-        <Scene mobile={mobile} reduced={reduced} />
-      </Suspense>
-      <div className="vignette" aria-hidden="true" />
+      {!reduced && !ready && <Loader onDone={() => setReady(true)} />}
       <Nav />
       <main>
-        <Hero />
+        <Hero ready={ready} mobile={mobile} reduced={reduced} />
         <Statement />
         <Showreel />
+        <EditCode mobile={mobile} />
         <Work />
         <Services />
+        <Brand />
         <Projects />
         <Tools />
         <About />
@@ -42,6 +43,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <FloatingChat />
     </>
   )
 }
