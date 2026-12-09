@@ -73,7 +73,7 @@ export default function Loader({ onDone }) {
                 <span className="loader-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
                 </span>
-                Hit play
+                Enter the world
               </motion.button>
             )}
             {gate && (
