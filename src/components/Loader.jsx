@@ -6,17 +6,21 @@ const ease = [0.76, 0, 0.24, 1]
 const keep = 'Pani'
 const fold = 'dhar G Udupa'
 
+// The intro ends on a "Hit play" button: that click lets the browser play sound, so the music starts
+// for every visitor, and the site opens.
 export default function Loader({ onDone }) {
   const [stage, setStage] = useState(0) // 0 full name, 1 folding, 2 Paniii, 3 exit
+  const [gate, setGate] = useState(false)
   useEffect(() => {
     document.documentElement.style.overflow = 'hidden'
     const t = [
       setTimeout(() => setStage(1), 1400),
       setTimeout(() => setStage(2), 2200),
-      setTimeout(() => setStage(3), 3200),
+      setTimeout(() => setGate(true), 3000),
     ]
     return () => { t.forEach(clearTimeout); document.documentElement.style.overflow = '' }
   }, [])
+  const enter = () => setStage(3) // the tap itself also starts the music (MusicPlayer listens for it)
   useEffect(() => {
     if (stage === 3) document.documentElement.style.overflow = ''
   }, [stage])
@@ -54,7 +58,30 @@ export default function Loader({ onDone }) {
             ))}
             <motion.span className="loader-dot" initial={{ scale: 0 }} animate={stage >= 2 ? { scale: 1 } : {}} transition={{ delay: 0.35, type: 'spring', stiffness: 400, damping: 14 }}>.</motion.span>
           </div>
-          <motion.div className="loader-bar" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.1, ease: 'easeInOut' }} />
+          <motion.div className="loader-bar" initial={{ scaleX: 0 }} animate={{ scaleX: 1, opacity: gate ? 0 : 1 }} transition={{ duration: 3.1, ease: 'easeInOut' }} />
+          <AnimatePresence>
+            {gate && (
+              <motion.button
+                type="button"
+                className="loader-enter"
+                onClick={enter}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease }}
+                autoFocus
+              >
+                <span className="loader-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
+                </span>
+                Hit play
+              </motion.button>
+            )}
+            {gate && (
+              <motion.p key="tc" className="loader-tc" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
+                <span className="rec" /> 00:00:00:00 · best with sound on ♪
+              </motion.p>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>
