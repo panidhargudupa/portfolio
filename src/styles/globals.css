@@ -102,6 +102,12 @@ body::before {
 .loader-fold { display: inline-flex; overflow: hidden; }
 .loader-i { display: inline-block; overflow: hidden; color: var(--lemon); }
 .loader-dot { display: inline-block; color: var(--lavender); }
+.loader-enter { justify-self: center; margin-top: 34px; display: inline-flex; align-items: center; gap: 12px; padding: 16px 34px; border-radius: 999px; border: 0; background: var(--lemon); color: var(--charcoal); font: 600 1.05rem/1 'Space Grotesk', sans-serif; letter-spacing: 0.02em; cursor: pointer; box-shadow: 0 0 0 0 rgba(255, 242, 26, 0.5); animation: enterPulse 2s ease-out infinite; }
+.loader-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.loader-eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--charcoal); animation: eqBounce 0.9s ease-in-out infinite; transform-origin: bottom; }
+.loader-eq i:nth-child(2) { animation-delay: -0.3s; } .loader-eq i:nth-child(3) { animation-delay: -0.6s; } .loader-eq i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes eqBounce { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@keyframes enterPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 242, 26, 0.45); } 100% { box-shadow: 0 0 0 22px rgba(255, 242, 26, 0); } }
 .loader-bar { width: min(240px, 50vw); height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--lemon), var(--lavender)); transform-origin: left; justify-self: center; }
 
 /* ---------- Nav ---------- */
@@ -148,8 +154,8 @@ body::before {
 /* ---------- Showreel ---------- */
 .showreel { height: 240vh; position: relative; }
 .showreel-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
-.showreel-title { position: absolute; top: 9vh; font-size: clamp(3.5rem, 13vw, 12rem); font-weight: 700; mix-blend-mode: difference; color: #f5f5f0; z-index: 2; pointer-events: none; }
-.showreel-frame { position: relative; z-index: 1; width: min(92vw, 1500px); overflow: hidden; box-shadow: 0 40px 120px -30px rgba(166, 107, 255, 0.55); will-change: transform; }
+.showreel-title { position: absolute; top: 9vh; font-size: clamp(3.5rem, min(12vw, 20svh), 10rem); line-height: 1; font-weight: 700; mix-blend-mode: difference; color: #f5f5f0; z-index: 2; pointer-events: none; }
+.showreel-frame { position: relative; z-index: 1; width: min(92vw, 1500px, (100svh - 120px) * 16 / 9); overflow: hidden; box-shadow: 0 40px 120px -30px rgba(166, 107, 255, 0.55); will-change: transform; }
 .showreel-frame .video-slot { border-radius: 0; }
 
 /* ---------- Video slot ---------- */
@@ -446,6 +452,7 @@ body::before {
 }
 @media (max-width: 768px) {
   .ec-captions { bottom: 12vh; }
+  .showreel-title { top: 15svh; }
   .ec-caption h2 { font-size: clamp(1.55rem, 7vw, 2.4rem); }
   .ec-filebar { top: 12vh; }
   .hero { padding: 150px var(--pad) 120px; }
