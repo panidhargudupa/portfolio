@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
@@ -53,7 +53,7 @@ const PALETTE = {
   dark: { clip: ['#A66BFF', '#7d4fd1', '#FFF21A', '#d9cd10'], token: ['#A66BFF', '#f5f5f0', '#FFF21A', '#6b6b66'], line: '#f5f5f0' },
 }
 
-function Bars({ progress, theme }) {
+function Bars({ progress, theme, lift = 0 }) {
   const mesh = useRef()
   const playhead = useRef()
   const group = useRef()
@@ -116,7 +116,7 @@ function Bars({ progress, theme }) {
       const g = group.current
       g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, THREE.MathUtils.lerp(-0.55, 0, THREE.MathUtils.smoothstep(p, 0.2, 0.75)), 0.08)
       g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, THREE.MathUtils.lerp(0.35, -0.12, p), 0.08)
-      g.position.y = THREE.MathUtils.lerp(g.position.y, THREE.MathUtils.lerp(0.3, 0.1, THREE.MathUtils.smoothstep(p, 0.3, 0.8)), 0.08)
+      g.position.y = THREE.MathUtils.lerp(g.position.y, lift + THREE.MathUtils.lerp(0.3, 0.1, THREE.MathUtils.smoothstep(p, 0.3, 0.8)), 0.08)
     }
   })
 
@@ -134,17 +134,31 @@ function Bars({ progress, theme }) {
   )
 }
 
+// Pull the camera back on narrow / portrait screens so the code editor always fits the width.
+function FitCamera() {
+  const { camera, size } = useThree()
+  useLayoutEffect(() => {
+    const aspect = size.width / size.height
+    const halfTan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+    const needW = 7.2 // world units that must stay visible (code block + margin)
+    camera.position.z = Math.max(8.5, needW / 2 / (halfTan * aspect))
+    camera.updateProjectionMatrix()
+  }, [camera, size.width, size.height])
+  return null
+}
+
 export default function EditCodeScene({ progress, theme, mobile, active }) {
   return (
     <Canvas
       dpr={mobile ? [1, 1.25] : [1, 1.75]}
-      camera={{ position: [0, 0, mobile ? 13 : 8.5], fov: 45 }}
+      camera={{ position: [0, 0, 8.5], fov: 45 }}
       gl={{ antialias: true, alpha: true }}
       frameloop={active ? 'always' : 'never'}
     >
       <ambientLight intensity={1.1} />
       <directionalLight position={[3, 5, 6]} intensity={1.6} />
-      <Bars progress={progress} theme={theme} />
+      <FitCamera />
+      <Bars progress={progress} theme={theme} lift={mobile ? 1.1 : 0} />
     </Canvas>
   )
 }
