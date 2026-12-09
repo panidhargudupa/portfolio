@@ -3,7 +3,6 @@ import Loader from './components/Loader'
 import Nav from './components/Nav'
 import FloatingChat from './components/FloatingChat'
 import Hero from './sections/Hero'
-import Statement from './sections/Statement'
 import Showreel from './sections/Showreel'
 import EditCode from './sections/EditCode'
 import Work from './sections/Work'
@@ -30,7 +29,6 @@ export default function App() {
       <Nav />
       <main>
         <Hero ready={ready} mobile={mobile} reduced={reduced} />
-        <Statement />
         <Showreel />
         <EditCode mobile={mobile} />
         <Work />

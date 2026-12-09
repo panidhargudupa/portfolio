@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 
 const KEY = 'paniii-theme'
-const read = () => document.documentElement.dataset.theme || 'light'
+const read = () => document.documentElement.dataset.theme || 'dark'
 
-// Light by default (matches the brand reference); remembers the visitor's choice.
+// Dark (space) by default; remembers the visitor's choice.
 export function useTheme() {
   const [theme, setTheme] = useState(read)
   useEffect(() => {

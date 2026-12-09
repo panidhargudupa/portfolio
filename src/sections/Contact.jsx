@@ -9,7 +9,7 @@ export default function Contact() {
     <section id="contact" className="contact container">
       <Reveal as="p" className="eyebrow">Contact</Reveal>
       <Reveal as="h2" className="contact-title">
-        Let's make something people <span className="hl-lemon">stop scrolling</span> for.
+        Let's make something people <span className="is-lemon">stop scrolling</span> for.
       </Reveal>
       <Reveal className="contact-actions" delay={0.1}>
         <a className="btn btn--big" href={whatsappUrl} target="_blank" rel="noreferrer">

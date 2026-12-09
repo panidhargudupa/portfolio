@@ -6,9 +6,9 @@ import { useTheme } from '../hooks/useTheme'
 const EditCodeScene = lazy(() => import('../three/EditCodeScene'))
 
 const captions = [
-  { range: [0, 0.08, 0.26, 0.34], eyebrow: 'The timeline', title: <>I cut on the <span className="hl-lavender">timeline</span>.</> },
-  { range: [0.34, 0.42, 0.58, 0.66], eyebrow: 'The morph', title: <>Clips become <span className="hl-lemon">code</span>.</> },
-  { range: [0.66, 0.74, 0.98, 1], eyebrow: 'The product', title: <>Same rhythm. <span className="hl-lavender">Same craft.</span></> },
+  { range: [0, 0.08, 0.26, 0.34], eyebrow: 'The timeline', title: <>I cut on the <span className="is-lavender">timeline</span>.</> },
+  { range: [0.34, 0.42, 0.58, 0.66], eyebrow: 'The morph', title: <>Clips become <span className="is-lemon">code</span>.</> },
+  { range: [0.66, 0.74, 0.98, 1], eyebrow: 'The product', title: <>Same rhythm. <span className="is-lavender">Same craft.</span></> },
 ]
 
 function Caption({ c, progress }) {

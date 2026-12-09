@@ -11,7 +11,7 @@ export default function Brand() {
   const draw = useTransform(scrollYProgress, [0, 1], [0, 1])
   return (
     <section id="brand" className="brand container" ref={ref}>
-      <SectionHeading eyebrow="Brand building" title={<>From a logo to a <span className="hl-lemon">brand people remember</span>.</>}>
+      <SectionHeading eyebrow="Brand building" title={<>From a logo to a <span className="is-lemon">brand people remember</span>.</>}>
         I don't just make one reel or one website. I build the whole brand: how it looks, what it posts, where it lives
         online and the automation that keeps it running.
       </SectionHeading>

@@ -44,12 +44,12 @@ src/
   data/              all editable content
   sections/          one component per page section
   components/        shared UI (Nav, Reveal, VideoSlot, Marquee…)
-  three/             WebGL: hero ribbons + liquid blob, and the timeline-to-code morph (lazy-loaded)
+  three/             WebGL: floating editor props in space (hero) and the timeline-to-code morph (lazy-loaded)
   hooks/             smooth scroll, media queries, shared scroll state
   styles/globals.css theme tokens and styles
 ```
 
-Theme colors: Lemon `#FFF21A`, Charcoal `#171717`, Electric Lavender `#A66BFF`. Light theme by default with a dark mode toggle (remembered per visitor).
+Theme colors: Lemon `#FFF21A`, Charcoal `#171717`, Electric Lavender `#A66BFF`. Dark space theme by default with a light mode toggle (remembered per visitor).
 
 Tool logos for code tools come from [Simple Icons](https://simpleicons.org) (CC0).
 

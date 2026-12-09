@@ -37,7 +37,7 @@ export default function Work() {
   }, [mobile])
 
   const heading = (
-    <SectionHeading eyebrow="Creative work" title={<>Brands I've <span className="hl-lemon">made move</span>.</>}>
+    <SectionHeading eyebrow="Creative work" title={<>Brands I've <span className="is-lemon">made move</span>.</>}>
       Reels, promos and campaign creatives for local businesses. Full edits live on{' '}
       <a href={profile.socials.instagramEdits.url} target="_blank" rel="noreferrer">{profile.socials.instagramEdits.label}</a>.
     </SectionHeading>

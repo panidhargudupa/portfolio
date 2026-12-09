@@ -5,7 +5,7 @@ import { services } from '../data/services'
 export default function Services() {
   return (
     <section id="services" className="services container">
-      <SectionHeading eyebrow="What I do" title={<>One person. <span className="hl-lavender">Full pipeline.</span></>}>
+      <SectionHeading eyebrow="What I do" title={<>One person. <span className="is-lavender">Full pipeline.</span></>}>
         From the first frame to the final click: content that gets watched, and a website ready for the traffic.
       </SectionHeading>
       <div className="service-list">

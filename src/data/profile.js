@@ -11,7 +11,7 @@ export const profile = {
   whatsappText: "Hi Paniii, I saw your portfolio and I'd like to talk about a project.",
   // Drop a PDF in /public (e.g. /public/resume.pdf) and set this to '/resume.pdf' to show a résumé button.
   resumeUrl: '',
-  photo: 'https://avatars.githubusercontent.com/u/98961736?v=4',
+  photo: `${import.meta.env.BASE_URL}images/paniii.jpg`,
   socials: {
     instagramEdits: { label: '@p_editsss', url: 'https://www.instagram.com/p_editsss/' },
     instagram: { label: '@panidhargudupa', url: 'https://www.instagram.com/panidhargudupa/' },

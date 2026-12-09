@@ -25,7 +25,7 @@ function TiltCard({ children }) {
 export default function Projects() {
   return (
     <section id="projects" className="projects container">
-      <SectionHeading eyebrow="Development" title={<>And yes, <span className="hl-lemon">I write code</span>.</>}>
+      <SectionHeading eyebrow="Development" title={<>And yes, <span className="is-lemon">I write code</span>.</>}>
         The extra edge: I can build the product, not just the promo. A few things I've shipped.
       </SectionHeading>
       <div className="project-grid">
