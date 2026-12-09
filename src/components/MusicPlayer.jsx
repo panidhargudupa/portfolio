@@ -15,7 +15,6 @@ export default function MusicPlayer() {
   const [playing, setPlaying] = useState(false)
   const [open, setOpen] = useState(false)
   const [volume, setVolume] = useState(musicSettings.volume)
-  const [hint, setHint] = useState(false)
   const audio = useRef(null) // <audio> for file tracks
   const ctx = useRef(null) // Web Audio for ambient tracks
   const master = useRef(null)
@@ -80,7 +79,7 @@ export default function MusicPlayer() {
     let started = false
     const events = ['pointerdown', 'keydown', 'touchstart']
     const remove = () => events.forEach((ev) => window.removeEventListener(ev, go))
-    const begin = () => { started = true; setHint(false); start(0); remove() }
+    const begin = () => { started = true; start(0); remove() }
     const go = (e) => {
       if (started || e.target.closest?.('.music')) return // the player handles its own clicks
       begin()
@@ -101,13 +100,7 @@ export default function MusicPlayer() {
         } else probe.close()
       }).catch(() => probe.close())
     }
-    let hideT
-    const t = setTimeout(() => {
-      if (started) return
-      setHint(true)
-      hideT = setTimeout(() => setHint(false), 7000) // don't sit over content forever
-    }, 4200)
-    return () => { clearTimeout(t); clearTimeout(hideT); remove() }
+    return () => remove()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -131,7 +124,7 @@ export default function MusicPlayer() {
     return () => document.removeEventListener('visibilitychange', onVis)
   }, [playing, index])
 
-  const show = () => { clearTimeout(closeTimer.current); setOpen(true); setHint(false) }
+  const show = () => { clearTimeout(closeTimer.current); setOpen(true) }
   const hide = () => { closeTimer.current = setTimeout(() => setOpen(false), 350) }
 
   return (
@@ -177,11 +170,6 @@ export default function MusicPlayer() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {hint && !open && !playing && (
-          <motion.span className="music-hint" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
-            Tap anywhere to turn on music ♪
-          </motion.span>
-        )}
       </AnimatePresence>
       <button
         className={`music-btn ${playing ? 'is-playing' : ''}`}
