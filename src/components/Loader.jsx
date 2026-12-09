@@ -1,41 +1,22 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { musicSettings } from '../data/music'
 
 const ease = [0.76, 0, 0.24, 1]
 // "Pani" stays, "dhar G Udupa" folds away, two extra "i"s pop in: Panidhar G Udupa -> Paniii.
 const keep = 'Pani'
 const fold = 'dhar G Udupa'
 
-// Browsers only allow sound after the visitor taps/clicks once. If sound is already allowed
-// (or the visitor turned music off), the intro leaves by itself; otherwise it ends on an
-// "Enter" button, and that tap starts the music for everyone.
-function soundAllowed() {
-  try { if (sessionStorage.getItem('paniii-music') === 'off') return Promise.resolve(true) } catch { /* ignore */ }
-  if (!musicSettings.autoplay) return Promise.resolve(true)
-  const AC = window.AudioContext || window.webkitAudioContext
-  if (!AC) return Promise.resolve(true)
-  const probe = new AC()
-  return Promise.race([probe.resume().then(() => probe.state === 'running'), new Promise((r) => setTimeout(() => r(false), 600))])
-    .catch(() => false)
-    .then((ok) => { probe.close().catch(() => {}); return ok })
-}
-
 export default function Loader({ onDone }) {
   const [stage, setStage] = useState(0) // 0 full name, 1 folding, 2 Paniii, 3 exit
-  const [gate, setGate] = useState(false)
   useEffect(() => {
     document.documentElement.style.overflow = 'hidden'
-    let allowed = false
-    soundAllowed().then((ok) => { allowed = ok })
     const t = [
       setTimeout(() => setStage(1), 1400),
       setTimeout(() => setStage(2), 2200),
-      setTimeout(() => (allowed ? setStage(3) : setGate(true)), 3200),
+      setTimeout(() => setStage(3), 3200),
     ]
     return () => { t.forEach(clearTimeout); document.documentElement.style.overflow = '' }
   }, [])
-  const enter = () => setStage(3) // the tap itself also starts the music (MusicPlayer listens for it)
   useEffect(() => {
     if (stage === 3) document.documentElement.style.overflow = ''
   }, [stage])
@@ -73,23 +54,7 @@ export default function Loader({ onDone }) {
             ))}
             <motion.span className="loader-dot" initial={{ scale: 0 }} animate={stage >= 2 ? { scale: 1 } : {}} transition={{ delay: 0.35, type: 'spring', stiffness: 400, damping: 14 }}>.</motion.span>
           </div>
-          <motion.div className="loader-bar" initial={{ scaleX: 0 }} animate={{ scaleX: 1, opacity: gate ? 0 : 1 }} transition={{ duration: 3.1, ease: 'easeInOut' }} />
-          <AnimatePresence>
-            {gate && (
-              <motion.button
-                type="button"
-                className="loader-enter"
-                onClick={enter}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease }}
-                autoFocus
-              >
-                <span className="loader-eq" aria-hidden="true"><i /><i /><i /><i /></span>
-                Enter
-              </motion.button>
-            )}
-          </AnimatePresence>
+          <motion.div className="loader-bar" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.1, ease: 'easeInOut' }} />
         </motion.div>
       )}
     </AnimatePresence>
