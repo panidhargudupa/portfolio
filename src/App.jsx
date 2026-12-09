@@ -17,13 +17,14 @@ import Testimonials from './sections/Testimonials'
 import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { useIsMobile, useReducedMotion } from './hooks/useMedia'
+import { useIsMobile, useMedia, useReducedMotion } from './hooks/useMedia'
 
 export default function App() {
   const reduced = useReducedMotion()
   const mobile = useIsMobile()
   const [ready, setReady] = useState(reduced)
-  useSmoothScroll(!reduced && !mobile)
+  const touch = useMedia('(pointer: coarse)')
+  useSmoothScroll(!reduced && !mobile && !touch) // native scrolling feels smoothest on phones and tablets
 
   return (
     <>

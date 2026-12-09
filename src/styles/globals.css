@@ -136,7 +136,7 @@ body::before {
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 120px var(--pad) 90px; }
 .hero-scene { position: absolute; inset: 0; z-index: 0; }
 .hero-inner { position: relative; z-index: 1; text-align: center; max-width: 1100px; }
-.hero-title { font-size: clamp(3rem, 9.5vw, 8rem); font-weight: 700; margin-bottom: 26px; }
+.hero-title { font-size: clamp(2.4rem, min(9.5vw, 15svh), 8rem); font-weight: 700; margin-bottom: 26px; }
 .line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .line { display: block; }
 .hero-sub { color: var(--muted); font-size: clamp(0.95rem, 1.5vw, 1.15rem); letter-spacing: 0.03em; }
@@ -147,7 +147,7 @@ body::before {
 
 /* ---------- Showreel ---------- */
 .showreel { height: 240vh; position: relative; }
-.showreel-sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+.showreel-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
 .showreel-title { position: absolute; top: 9vh; font-size: clamp(3.5rem, 13vw, 12rem); font-weight: 700; mix-blend-mode: difference; color: #f5f5f0; z-index: 2; pointer-events: none; }
 .showreel-frame { position: relative; z-index: 1; width: min(92vw, 1500px); overflow: hidden; box-shadow: 0 40px 120px -30px rgba(166, 107, 255, 0.55); will-change: transform; }
 .showreel-frame .video-slot { border-radius: 0; }
@@ -172,7 +172,7 @@ body::before {
 
 /* ---------- Edit x Code (3D) ---------- */
 .editcode { height: 320vh; position: relative; }
-.editcode-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.editcode-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .editcode-canvas { position: absolute; inset: 0; }
 .ec-captions { position: absolute; left: 0; right: 0; bottom: 9vh; display: grid; pointer-events: none; }
 .ec-caption { grid-area: 1 / 1; text-align: center; padding: 0 var(--pad); }
@@ -357,7 +357,7 @@ body::before {
 .social:hover { border-color: var(--lavender); transform: translateY(-4px); }
 
 /* ---------- Footer & floating chat ---------- */
-.footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 90px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 .footer-brand { display: inline-flex; align-items: center; gap: 10px; }
 .float-chat { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.7); }
 .float-chat::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: ping 2.4s var(--ease) infinite; }
@@ -443,6 +443,26 @@ body::before {
   .float-chat { width: 52px; height: 52px; right: 14px; bottom: 14px; }
   .music { left: 14px; bottom: 14px; }
   .music-btn { width: 48px; height: 48px; }
+}
+@media (max-width: 768px) {
+  .ec-captions { bottom: 12vh; }
+  .ec-caption h2 { font-size: clamp(1.55rem, 7vw, 2.4rem); }
+  .ec-filebar { top: 12vh; }
+  .hero { padding: 150px var(--pad) 120px; }
+  .music-hint { max-width: 60vw; font-size: 0.72rem; }
+}
+@media (max-width: 440px) {
+  .socials { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 40px; }
+  .social { flex-direction: row; justify-content: space-between; align-items: center; padding: 16px 18px; }
+  .social strong { overflow-wrap: normal; white-space: nowrap; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: 90px var(--pad) 60px; }
+  .hero-title { margin-bottom: 14px; }
+  .hero-ctas { margin-top: 20px; }
+}
+@media (hover: none) {
+  .social:hover, .project-card:hover, .tool-tile:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

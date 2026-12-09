@@ -101,8 +101,13 @@ export default function MusicPlayer() {
         } else probe.close()
       }).catch(() => probe.close())
     }
-    const t = setTimeout(() => { if (!started) setHint(true) }, 4200)
-    return () => { clearTimeout(t); remove() }
+    let hideT
+    const t = setTimeout(() => {
+      if (started) return
+      setHint(true)
+      hideT = setTimeout(() => setHint(false), 7000) // don't sit over content forever
+    }, 4200)
+    return () => { clearTimeout(t); clearTimeout(hideT); remove() }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
