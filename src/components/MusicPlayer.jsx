@@ -45,6 +45,10 @@ export default function MusicPlayer() {
     stopAll()
     if (t.ambient) {
       const c = ensureCtx()
+      const g = master.current.gain // gentle fade-in instead of switching on suddenly
+      g.cancelScheduledValues(c.currentTime)
+      g.setValueAtTime(0, c.currentTime)
+      g.linearRampToValueAtTime(volume, c.currentTime + 2.5)
       ambient.current = createAmbient(c, master.current, t.ambient)
     } else if (t.src) {
       const a = audio.current
