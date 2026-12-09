@@ -3,11 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { musicSettings, tracks } from '../data/music'
 import { createAmbient } from '../lib/ambient'
 
-const PREF = 'paniii-music' // remembers if the visitor turned music off
+const PREF = 'paniii-music' // remembers (for this visit only) if the visitor turned music off
 
 /*
   Floating music button (bottom-left). Hover (or tap on phones) to open the mini player.
-  Browsers don't allow sound before the visitor interacts, so music starts softly on the first click/tap/key.
+  Music tries to start as soon as the page opens. Browsers often block sound until the visitor interacts,
+  so if it is blocked it starts on the first click / tap / key press instead. Pauses when the tab is hidden.
 */
 export default function MusicPlayer() {
   const [index, setIndex] = useState(0)
@@ -59,10 +60,10 @@ export default function MusicPlayer() {
     if (playing) {
       stopAll()
       setPlaying(false)
-      try { localStorage.setItem(PREF, 'off') } catch { /* ignore */ }
+      try { sessionStorage.setItem(PREF, 'off') } catch { /* ignore */ }
     } else {
       start(index)
-      try { localStorage.removeItem(PREF) } catch { /* ignore */ }
+      try { sessionStorage.removeItem(PREF) } catch { /* ignore */ }
     }
   }
   const skip = (dir) => {
@@ -71,20 +72,36 @@ export default function MusicPlayer() {
     if (playing) start(i)
   }
 
-  // Start softly on the first interaction anywhere, unless the visitor turned music off before.
+  // Start right away if the browser allows it, otherwise on the first interaction anywhere.
   useEffect(() => {
     let off = false
-    try { off = localStorage.getItem(PREF) === 'off' } catch { /* ignore */ }
-    if (!musicSettings.startOnFirstInteraction || off) return
-    const t = setTimeout(() => setHint(true), 4200)
+    try { off = sessionStorage.getItem(PREF) === 'off' } catch { /* ignore */ }
+    if (!musicSettings.autoplay || off) return
+    let started = false
+    const events = ['pointerdown', 'keydown', 'touchstart']
+    const remove = () => events.forEach((ev) => window.removeEventListener(ev, go))
+    const begin = () => { started = true; setHint(false); start(0); remove() }
     const go = (e) => {
-      if (e.target.closest?.('.music')) return // the player handles its own clicks
-      setHint(false)
-      start(0)
-      remove()
+      if (started || e.target.closest?.('.music')) return // the player handles its own clicks
+      begin()
     }
-    const remove = () => ['pointerdown', 'keydown'].forEach((ev) => window.removeEventListener(ev, go))
-    ;['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, go, { once: false }))
+    events.forEach((ev) => window.addEventListener(ev, go, { passive: true }))
+
+    // Try immediate autoplay: allowed when the browser trusts the site (e.g. returning visitors).
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (AC) {
+      const probe = new AC()
+      probe.resume().then(() => {
+        if (probe.state === 'running' && !started) {
+          ctx.current = probe
+          master.current = probe.createGain()
+          master.current.gain.value = musicSettings.volume
+          master.current.connect(probe.destination)
+          begin()
+        } else probe.close()
+      }).catch(() => probe.close())
+    }
+    const t = setTimeout(() => { if (!started) setHint(true) }, 4200)
     return () => { clearTimeout(t); remove() }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -96,13 +113,18 @@ export default function MusicPlayer() {
   // Pause when the tab is hidden, resume when back.
   useEffect(() => {
     const onVis = () => {
-      if (!ctx.current) return
-      if (document.hidden) ctx.current.suspend()
-      else if (playing) ctx.current.resume()
+      if (!playing) return
+      if (document.hidden) {
+        ctx.current?.suspend()
+        audio.current?.pause()
+      } else {
+        ctx.current?.resume()
+        if (audio.current?.src && !tracks[index].ambient) audio.current.play().catch(() => {})
+      }
     }
     document.addEventListener('visibilitychange', onVis)
     return () => document.removeEventListener('visibilitychange', onVis)
-  }, [playing])
+  }, [playing, index])
 
   const show = () => { clearTimeout(closeTimer.current); setOpen(true); setHint(false) }
   const hide = () => { closeTimer.current = setTimeout(() => setOpen(false), 350) }
@@ -152,7 +174,7 @@ export default function MusicPlayer() {
       <AnimatePresence>
         {hint && !open && !playing && (
           <motion.span className="music-hint" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
-            Click anywhere for music ♪
+            Tap anywhere to turn on music ♪
           </motion.span>
         )}
       </AnimatePresence>

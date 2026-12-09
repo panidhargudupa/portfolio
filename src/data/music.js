@@ -10,6 +10,6 @@ export const tracks = [
 ]
 
 export const musicSettings = {
-  volume: 0.25, // low background volume (0 to 1)
-  startOnFirstInteraction: true, // browsers block sound until the visitor clicks or taps once
+  volume: 0.4, // background volume (0 to 1)
+  autoplay: true, // tries to start as soon as the page opens; if the browser blocks sound, starts on the first click/tap/key
 }
