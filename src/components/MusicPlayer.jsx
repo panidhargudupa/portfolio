@@ -77,7 +77,7 @@ export default function MusicPlayer() {
     try { off = sessionStorage.getItem(PREF) === 'off' } catch { /* ignore */ }
     if (!musicSettings.autoplay || off) return
     let started = false
-    const events = ['pointerdown', 'keydown', 'touchstart']
+    const events = ['pointerdown', 'mousedown', 'click', 'keydown', 'touchstart', 'touchend'] // any first interaction counts
     const remove = () => events.forEach((ev) => window.removeEventListener(ev, go))
     const begin = () => { started = true; start(0); remove() }
     const go = (e) => {
