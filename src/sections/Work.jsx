@@ -44,7 +44,11 @@ export default function Work() {
   )
 
   const more = (
-    <a className="btn btn--big" href={`${import.meta.env.BASE_URL}work.html`}>
+    <a
+      className="btn btn--big"
+      href={`${import.meta.env.BASE_URL}work.html`}
+      onClick={() => { try { sessionStorage.setItem('paniii-return-y', String(Math.round(window.scrollY))) } catch { /* ignore */ } }}
+    >
       Look for more <span aria-hidden="true">→</span>
     </a>
   )

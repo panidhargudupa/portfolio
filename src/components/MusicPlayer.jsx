@@ -81,12 +81,18 @@ export default function MusicPlayer() {
     try { off = sessionStorage.getItem(PREF) === 'off' } catch { /* ignore */ }
     if (!musicSettings.autoplay || off) return
     let started = false
-    const events = ['pointerdown', 'mousedown', 'click', 'keydown', 'touchstart', 'touchend'] // any first interaction counts
+    // Clicks, taps and key presses unlock sound in every browser. Scroll and wheel are tried too:
+    // most browsers refuse them, so we only stop listening once sound is actually running.
+    const events = ['pointerdown', 'mousedown', 'click', 'keydown', 'touchstart', 'touchend', 'wheel', 'scroll', 'touchmove']
     const remove = () => events.forEach((ev) => window.removeEventListener(ev, go))
-    const begin = () => { started = true; start(0); remove() }
+    const begin = () => { if (started) return; started = true; remove(); start(0) }
     const go = (e) => {
-      if (started || e.target.closest?.('.music')) return // the player handles its own clicks
-      begin()
+      if (started || e.target?.closest?.('.music')) return // the player handles its own clicks
+      try {
+        const c = ensureCtx()
+        if (c.state === 'running') begin()
+        else c.resume().then(() => { if (c.state === 'running') begin() }).catch(() => {})
+      } catch { /* not allowed yet: wait for the next interaction */ }
     }
     events.forEach((ev) => window.addEventListener(ev, go, { passive: true }))
 
@@ -101,8 +107,8 @@ export default function MusicPlayer() {
           master.current.gain.value = musicSettings.volume
           master.current.connect(probe.destination)
           begin()
-        } else probe.close()
-      }).catch(() => probe.close())
+        } else probe.close().catch(() => {})
+      }).catch(() => probe.close().catch(() => {}))
     }
     return () => remove()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
