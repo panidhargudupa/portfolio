@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/globals.css'
-import ComingSoon from './pages/ComingSoon.jsx'
+import Reels from './pages/Reels.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ComingSoon />
+    <Reels />
   </StrictMode>,
 )

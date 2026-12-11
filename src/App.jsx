@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
 import FloatingChat from './components/FloatingChat'
@@ -22,7 +22,29 @@ import { useIsMobile, useMedia, useReducedMotion } from './hooks/useMedia'
 export default function App() {
   const reduced = useReducedMotion()
   const mobile = useIsMobile()
-  const [ready, setReady] = useState(reduced)
+  // Coming back from the reels page: skip the intro and land where the visitor left.
+  const [returnY] = useState(() => {
+    try {
+      const y = sessionStorage.getItem('paniii-return-y')
+      sessionStorage.removeItem('paniii-return-y')
+      return y === null ? null : Number(y)
+    } catch { return null }
+  })
+  const [ready, setReady] = useState(reduced || returnY !== null)
+  useEffect(() => {
+    if (returnY === null) return
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    const go = () => window.scrollTo({ top: returnY, behavior: 'instant' })
+    go()
+    const t = [setTimeout(go, 120), setTimeout(go, 500)] // again once 3D sections have laid out
+    return () => t.forEach(clearTimeout)
+  }, [returnY])
+  useEffect(() => {
+    // Back from the reels page can restore this page from the browser cache: it's already in place, just clear the flag.
+    const onShow = (e) => { if (e.persisted) try { sessionStorage.removeItem('paniii-return-y') } catch { /* ignore */ } }
+    window.addEventListener('pageshow', onShow)
+    return () => window.removeEventListener('pageshow', onShow)
+  }, [])
   const touch = useMedia('(pointer: coarse)')
   useSmoothScroll(!reduced && !mobile && !touch) // native scrolling feels smoothest on phones and tablets
 
