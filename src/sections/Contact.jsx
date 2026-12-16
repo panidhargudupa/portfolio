@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal'
+import SplitReveal from '../components/SplitReveal'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { profile, whatsappUrl } from '../data/profile'
 
@@ -8,9 +9,9 @@ export default function Contact() {
   return (
     <section id="contact" className="contact container">
       <Reveal as="p" className="eyebrow">Contact</Reveal>
-      <Reveal as="h2" className="contact-title">
+      <SplitReveal as="h2" className="contact-title" by="chars">
         Let's make something people <span className="is-lemon">stop scrolling</span> for.
-      </Reveal>
+      </SplitReveal>
       <Reveal className="contact-actions" delay={0.1}>
         <a className="btn btn--big" href={whatsappUrl} target="_blank" rel="noreferrer">
           <WhatsAppIcon size={22} /> Let's talk on WhatsApp
