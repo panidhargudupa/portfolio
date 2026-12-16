@@ -17,6 +17,7 @@ import Testimonials from './sections/Testimonials'
 import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { useMagnetic } from './hooks/useMagnetic'
 import { useIsMobile, useMedia, useReducedMotion } from './hooks/useMedia'
 
 export default function App() {
@@ -46,6 +47,7 @@ export default function App() {
     return () => window.removeEventListener('pageshow', onShow)
   }, [])
   const touch = useMedia('(pointer: coarse)')
+  useMagnetic('.btn')
   useSmoothScroll(!reduced && !mobile && !touch) // native scrolling feels smoothest on phones and tablets
 
   return (
